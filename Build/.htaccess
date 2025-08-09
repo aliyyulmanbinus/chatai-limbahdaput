@@ -1,0 +1,21 @@
+# .htaccess (untuk file .wasm.gz)
+<IfModule mod_mime.c>
+    AddType application/wasm .wasm
+    AddType application/wasm .wasm.gz
+</IfModule>
+
+<IfModule mod_mime.c>
+    # Opsi lain: beri encoding untuk file .wasm.gz
+    AddEncoding gzip .wasm.gz
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Kalau mod_headers aktif, pastikan header terset eksplisit
+    <FilesMatch "\.wasm(\.gz)?$">
+        Header set Content-Type "application/wasm"
+    </FilesMatch>
+
+    <FilesMatch "\.wasm\.gz$">
+        Header set Content-Encoding "gzip"
+    </FilesMatch>
+</IfModule>
